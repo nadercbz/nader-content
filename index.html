@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nader Content</title>
+<meta name="description" content="Alle Videos von Nader für TikTok und Instagram, mit Text und Hashtags zum Kopieren und Download.">
+<meta property="og:title" content="Nader Content">
+<meta property="og:description" content="Behind the Scenes Videos für TikTok und Instagram.">
+<meta property="og:image" content="https://nadercbz.github.io/nader-content/poster/videowall-acai-x-you.jpg">
+<meta name="theme-color" content="#0d0b10">
+<style>
+:root{
+  --bg:#0d0b10; --card:#17141c; --line:#2a2531; --text:#f4f1f7; --muted:#a59cb0;
+  --accent:#b46cff; --accent-ink:#140a1f; --ok:#5fe0a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{max-width:1200px;margin:0 auto;padding:48px 16px 24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,6vw,56px);line-height:1}
+.brand span{color:var(--accent)}
+.sub{color:var(--muted);margin-top:10px;max-width:520px}
+.zaehler{color:var(--muted);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+main{max-width:1200px;margin:0 auto;padding:8px 16px 64px;display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.karte{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.karte video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.karte.quer video{aspect-ratio:16/9}
+.inhalt{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.meta{color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.text{margin:0;color:#dcd5e4;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;color:var(--accent);background:rgba(180,108,255,.12);border-radius:999px;padding:3px 10px}
+.knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.knopf{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:12px;
+  padding:11px 12px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;transition:border-color .15s,background .15s}
+.knopf:hover{border-color:var(--accent)}
+.knopf.haupt{grid-column:1/-1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.knopf.haupt:hover{filter:brightness(1.08)}
+.knopf.ok{border-color:var(--ok);color:var(--ok)}
+.knopf:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.leer{color:var(--muted);grid-column:1/-1;text-align:center;padding:60px 0}
+footer{max-width:1200px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">Nader<span>.</span>Content</div>
+    <div class="sub">Behind the Scenes aus meiner Arbeit. Jedes Video mit Text und 5 Hashtags zum Kopieren, fertig für TikTok und Instagram.</div>
+  </div>
+  <div class="zaehler" id="zaehler">Videos werden geladen</div>
+</header>
+<main id="liste"><div class="leer">Videos werden geladen</div></main>
+<footer>Videos zum Download für Nader und Team. Neue Videos kommen oben dazu.</footer>
+<script>
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const datum = d => new Date(d + "T12:00:00").toLocaleDateString("de-DE", {day:"2-digit", month:"2-digit", year:"numeric"});
+async function kopieren(knopf, text, label){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  knopf.textContent = "Kopiert"; knopf.classList.add("ok");
+  setTimeout(() => { knopf.textContent = label; knopf.classList.remove("ok"); }, 1600);
+}
+fetch("videos.json", {cache:"no-store"}).then(r => r.json()).then(videos => {
+  const liste = document.getElementById("liste");
+  document.getElementById("zaehler").textContent = videos.length === 1 ? "1 Video" : videos.length + " Videos";
+  if (!videos.length){ liste.innerHTML = '<div class="leer">Noch keine Videos.</div>'; return; }
+  liste.innerHTML = "";
+  for (const v of videos){
+    const quer = v.format.startsWith("16:9");
+    const tags = v.hashtags.join(" ");
+    const el = document.createElement("article");
+    el.className = "karte" + (quer ? " quer" : "");
+    el.innerHTML = `
+      <video controls playsinline preload="none" poster="${esc(v.poster)}" src="${esc(v.datei)}"></video>
+      <div class="inhalt">
+        <div class="meta"><span>${datum(v.datum)}</span><span>${esc(v.dauer)}</span><span>${esc(v.format)}</span></div>
+        <h2>${esc(v.titel)}</h2>
+        <p class="text">${esc(v.beschreibung)}</p>
+        <div class="tags">${v.hashtags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="knoepfe">
+          <a class="knopf haupt" href="${esc(v.datei)}" download="${esc(v.id)}.mp4">Video herunterladen</a>
+          <button class="knopf" data-k="alles">Text + Hashtags</button>
+          <button class="knopf" data-k="tags">Nur Hashtags</button>
+        </div>
+      </div>`;
+    el.querySelector('[data-k="alles"]').onclick = e => kopieren(e.target, v.beschreibung + "\n\n" + tags, "Text + Hashtags");
+    el.querySelector('[data-k="tags"]').onclick = e => kopieren(e.target, tags, "Nur Hashtags");
+    liste.appendChild(el);
+  }
+}).catch(() => { document.getElementById("liste").innerHTML = '<div class="leer">Videos konnten nicht geladen werden.</div>'; });
+</script>
+</body>
+</html>
