@@ -1,5 +1,22 @@
 [
  {
+  "id": "ki-workshop",
+  "titel": "2 Jahre in mein KI System gesteckt",
+  "datum": "2026-11-30",
+  "dauer": "1:31",
+  "format": "9:16, 1080 x 1920",
+  "datei": "videos/ki-workshop.mp4",
+  "poster": "poster/ki-workshop.jpg",
+  "beschreibung": "Zwei Jahre, 352 Skills, 78 Tools. Mein KI Agentensystem läuft. Jetzt kommt mein KI Intensiv Workshop: vier Wochen, live und draußen statt nur am Rechner, am Anfang nur 10 Plätze. Schreib mir, wenn du dabei sein willst.",
+  "hashtags": [
+   "#ki",
+   "#kiworkshop",
+   "#aiagents",
+   "#behindthescenes",
+   "#berlin"
+  ]
+ },
+ {
   "id": "ki-setup-10000-euro",
   "titel": "10.000 € für mein KI Setup",
   "datum": "2026-11-30",
