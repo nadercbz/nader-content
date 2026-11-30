@@ -1,5 +1,56 @@
 [
  {
+  "id": "vlog-meeting-shooting",
+  "titel": "Vom Kundenmeeting direkt zum Shooting",
+  "datum": "2026-11-30",
+  "dauer": "0:38",
+  "format": "9:16, 1080 x 1920",
+  "datei": "videos/vlog-meeting-shooting.mp4",
+  "poster": "poster/vlog-meeting-shooting.jpg",
+  "beschreibung": "Erst Verhandlung im Café am Ku'damm, um 16 Uhr dann Shooting für einen Social Media Kanal. Das Skript hab ich gestern schon geschrieben, heute wird gedreht. Soll ich öfter zeigen, wie mein Alltag zwischen Social Media, Marketing und Business aussieht?",
+  "hashtags": [
+   "#vlog",
+   "#contentcreator",
+   "#socialmediamarketing",
+   "#unternehmer",
+   "#berlin"
+  ]
+ },
+ {
+  "id": "ki-25000-euro",
+  "titel": "Hast du doch nur mit KI gemacht?",
+  "datum": "2026-11-30",
+  "dauer": "1:01",
+  "format": "9:16, 1080 x 1920",
+  "datei": "videos/ki-25000-euro.mp4",
+  "poster": "poster/ki-25000-euro.jpg",
+  "beschreibung": "Wenn Kunden sagen, das ging mit KI ja schnell: Rund 25.000 € für die besten KI Modelle in zwei Jahren, dazu etwa 10.000 € Hardware und unzählige Stunden. KI ist ein Werkzeug, kein Zauberknopf. Wie seht ihr das?",
+  "hashtags": [
+   "#ki",
+   "#kuenstlicheintelligenz",
+   "#chatgpt",
+   "#design",
+   "#selbststaendig"
+  ]
+ },
+ {
+  "id": "handy-beim-autofahren",
+  "titel": "Handy beim Autofahren? Lieber nicht",
+  "datum": "2026-11-30",
+  "dauer": "0:48",
+  "format": "9:16, 1080 x 1920",
+  "datei": "videos/handy-beim-autofahren.mp4",
+  "poster": "poster/handy-beim-autofahren.jpg",
+  "beschreibung": "Die wenigsten haben die Reaktion für Multitasking am Steuer. Ich hab jahrelang Parkour, Tricking und Freerunning gemacht und bin schon mal mit Sideflip über ein Auto. Trotzdem: Nutzt euer Handy nicht, wenn ihr fahrt.",
+  "hashtags": [
+   "#parkour",
+   "#tricking",
+   "#autofahren",
+   "#storytime",
+   "#vlog"
+  ]
+ },
+ {
   "id": "krypto-01-bitcoin-prognose-eingetroffen",
   "titel": "Meine Bitcoin Prognose ist eingetroffen",
   "datum": "2026-11-29",
