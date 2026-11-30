@@ -1,5 +1,22 @@
 [
  {
+  "id": "neues-zeitalter",
+  "titel": "KI ist dir zu schnell? Mir zu langsam",
+  "datum": "2026-11-30",
+  "dauer": "1:09",
+  "format": "9:16, 1080 x 1920",
+  "datei": "videos/neues-zeitalter.mp4",
+  "poster": "poster/neues-zeitalter.jpg",
+  "beschreibung": "Viele finden das Tempo gerade zu hektisch. Mir ist es fast zu langsam. 20 Projekte gleichzeitig, alles im Kopf. Jetzt zählen Kreativität, Geschmack und Selbstbewusstsein. Es ist ein neues Zeitalter. Wie geht es dir damit?",
+  "hashtags": [
+   "#ki",
+   "#kreativität",
+   "#multitasking",
+   "#mindset",
+   "#neueszeitalter"
+  ]
+ },
+ {
   "id": "ki-workshop",
   "titel": "2 Jahre in mein KI System gesteckt",
   "datum": "2026-11-30",
